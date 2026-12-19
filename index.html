@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Somesh K N — aspiring software engineer focused on cloud and backend development.">
+  <title>Somesh K N | Developer Profile</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #ffffff;
+      --surface: rgba(255, 255, 255, .94);
+      --surface-strong: #fff;
+      --text: #18233d;
+      --muted: #5e6b84;
+      --line: #e2e6f0;
+      --accent: #5146c8;
+      --accent-deep: #39319f;
+      --accent-soft: #eeedff;
+      --green: #16856c;
+      --shadow: 0 28px 80px rgba(31, 49, 83, .12), 0 3px 12px rgba(31, 49, 83, .05);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #0b1220;
+      --surface: rgba(18, 28, 46, .94);
+      --surface-strong: #17243a;
+      --text: #edf2ff;
+      --muted: #a4b0c5;
+      --line: #2b3a54;
+      --accent: #a7a5ff;
+      --accent-deep: #c4c3ff;
+      --accent-soft: #252c4a;
+      --green: #6dd4b6;
+      --shadow: 0 28px 80px rgba(0, 0, 0, .34), 0 3px 12px rgba(0, 0, 0, .18);
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 32px 20px;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 12% 16%, rgba(79, 70, 190, .10), transparent 34%),
+        radial-gradient(ellipse at 88% 82%, rgba(111, 126, 164, .09), transparent 31%),
+        var(--page);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background-color .25s ease, color .25s ease;
+    }
+    button, a { font: inherit; }
+    .shell { width: min(100%, 960px); }
+    .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; padding: 0 4px; }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .brand-mark { width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 9px; color: var(--accent); background: var(--surface); font-size: .78rem; letter-spacing: 0; }
+    .theme-toggle { display: inline-flex; align-items: center; gap: 9px; min-height: 42px; padding: 0 13px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); background: var(--surface); cursor: pointer; font-size: .86rem; font-weight: 650; transition: transform .18s ease, border-color .18s ease, background .18s ease; }
+    .theme-toggle:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .theme-toggle:focus-visible, .copy-button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .toggle-icon { font-size: 1rem; line-height: 1; }
+    .card { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 26px; background: var(--surface); box-shadow: var(--shadow); backdrop-filter: blur(18px); }
+    .card::before { position: absolute; inset: 0 0 auto; height: 5px; content: ""; background: linear-gradient(90deg, #39319f, #6860dc 52%, #9b96f2); }
+    .card-main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(230px, .75fr); gap: 48px; padding: clamp(30px, 6vw, 64px); }
+    .identity { display: flex; align-items: center; gap: 21px; margin-bottom: 31px; }
+    .avatar { flex: 0 0 auto; width: 78px; height: 78px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.6); border-radius: 23px; color: #fff; background: linear-gradient(145deg, #7771e5, #4c46bd 68%, #302a83); box-shadow: 0 12px 28px rgba(63, 55, 157, .22); font-size: 1.35rem; font-weight: 760; letter-spacing: -.06em; }
+    .eyebrow { margin: 0 0 7px; color: var(--green); font-size: .75rem; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.05rem); line-height: 1.08; letter-spacing: -.055em; }
+    .role { max-width: 520px; margin: 0; color: var(--muted); font-size: clamp(1rem, 2vw, 1.15rem); line-height: 1.7; }
+    .section-label { margin: 31px 0 13px; color: var(--muted); font-size: .76rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    .skills { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .skill { --skill-color: #5146c8; --skill-glow: rgba(81, 70, 200, .18); display: inline-flex; align-items: center; gap: 8px; min-height: 39px; padding: 0 13px; border: 1px solid var(--line); border-radius: 11px; color: var(--text); background: var(--surface-strong); font-size: .88rem; font-weight: 650; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+    .skill:nth-child(1) { --skill-color: #27845d; --skill-glow: rgba(39, 132, 93, .17); }
+    .skill:nth-child(2) { --skill-color: #b77a16; --skill-glow: rgba(183, 122, 22, .18); }
+    .skill:nth-child(3) { --skill-color: #bd5c32; --skill-glow: rgba(189, 92, 50, .18); }
+    :root[data-theme="dark"] .skill:nth-child(1) { --skill-color: #6dd4a2; --skill-glow: rgba(109, 212, 162, .16); }
+    :root[data-theme="dark"] .skill:nth-child(2) { --skill-color: #f0bf67; --skill-glow: rgba(240, 191, 103, .16); }
+    :root[data-theme="dark"] .skill:nth-child(3) { --skill-color: #f09870; --skill-glow: rgba(240, 152, 112, .16); }
+    .skill:hover { transform: translateY(-3px); border-color: var(--skill-color); box-shadow: 0 7px 18px var(--skill-glow); }
+    .skill-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--skill-color); box-shadow: 0 0 0 3px var(--skill-glow); }
+    .side-panel { align-self: stretch; display: flex; flex-direction: column; justify-content: center; padding: 25px; border: 1px solid var(--line); border-radius: 19px; background: linear-gradient(150deg, var(--surface-strong), var(--accent-soft)); }
+    .side-icon { width: 43px; height: 43px; display: grid; place-items: center; margin-bottom: 23px; border: 1px solid var(--line); border-radius: 13px; color: var(--accent); background: var(--surface); }
+    .side-icon svg { width: 21px; height: 21px; }
+    h2 { margin: 0 0 9px; font-size: 1.02rem; letter-spacing: -.02em; }
+    .side-copy { margin: 0 0 22px; color: var(--muted); font-size: .9rem; line-height: 1.6; }
+    .copy-button { width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 0 14px; border: 0; border-radius: 12px; color: #fff; background: #5146c8; cursor: pointer; font-weight: 700; transition: background .18s ease, transform .18s ease; }
+    .copy-button:hover { transform: translateY(-1px); background: #39319f; }
+    :root[data-theme="dark"] .copy-button { color: #10182a; background: #aaa8ff; }
+    :root[data-theme="dark"] .copy-button:hover { background: #c3c1ff; }
+    .copy-button svg { width: 17px; height: 17px; }
+    .copy-status { min-height: 1.2em; margin: 10px 0 0; color: var(--green); text-align: center; font-size: .8rem; font-weight: 650; }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px clamp(30px, 6vw, 64px); border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
+    .availability { display: inline-flex; align-items: center; gap: 8px; }
+    .availability-dot { width: 8px; height: 8px; border-radius: 50%; background: #35b58e; box-shadow: 0 0 0 4px rgba(53,181,142,.13); }
+    .footer-note { margin: 0; }
+    @media (max-width: 680px) {
+      body { padding: 22px 15px; }
+      .card-main { grid-template-columns: 1fr; gap: 29px; padding: 32px clamp(23px, 7vw, 38px); }
+      .side-panel { padding: 22px; }
+      .side-icon { margin-bottom: 16px; }
+      .identity { gap: 16px; margin-bottom: 26px; }
+      .avatar { width: 65px; height: 65px; border-radius: 19px; }
+    }
+    @media (max-width: 420px) {
+      .brand { font-size: .68rem; letter-spacing: .1em; }
+      .theme-toggle { min-height: 39px; padding: 0 10px; font-size: .8rem; }
+      .card-footer { align-items: flex-start; flex-direction: column; gap: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand" aria-label="Personal profile"><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span> Developer profile</div>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+        <span class="toggle-icon" id="theme-icon" aria-hidden="true">☾</span><span id="theme-label">Dark mode</span>
+      </button>
+    </header>
+
+    <article class="card" aria-labelledby="profile-name">
+      <div class="card-main">
+        <section aria-label="Profile details">
+          <div class="identity">
+            <div class="avatar" aria-hidden="true">SKN</div>
+            <div><p class="eyebrow">Hello, I’m</p><h1 id="profile-name">Somesh K N</h1></div>
+          </div>
+          <p class="role">Aspiring Software Engineer <span aria-hidden="true">|</span> Cloud &amp; Backend Enthusiast.</p>
+          <h2 class="section-label">Technical skills</h2>
+          <ul class="skills" aria-label="Technical skills">
+            <li class="skill"><span class="skill-dot" aria-hidden="true"></span>Python</li>
+            <li class="skill"><span class="skill-dot" aria-hidden="true"></span>JavaScript</li>
+            <li class="skill"><span class="skill-dot" aria-hidden="true"></span>AWS Cloud</li>
+          </ul>
+        </section>
+
+        <aside class="side-panel" aria-labelledby="connect-heading">
+          <div class="side-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.1-1.5 6.1-6.7a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6S17.5 1.3 15 3a13 13 0 0 0-7 0C5.5 1.3 4.3 1.6 4.3 1.6a4.8 4.8 0 0 0-.1 3.6 5.2 5.2 0 0 0-1.4 3.6c0 5.2 3.1 6.4 6.1 6.7A3.4 3.4 0 0 0 8 18.1V22"/></svg>
+          </div>
+          <h2 id="connect-heading">Find me on GitHub</h2>
+          <p class="side-copy">Explore my projects, experiments, and code.</p>
+          <button class="copy-button" id="copy-button" type="button" aria-describedby="copy-status">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+            <span id="copy-label">Copy GitHub profile</span>
+          </button>
+          <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+        </aside>
+      </div>
+      <footer class="card-footer">
+        <span class="availability"><span class="availability-dot" aria-hidden="true"></span>Building my next chapter</span>
+        <p class="footer-note">Curious by nature. Focused on what’s next.</p>
+      </footer>
+    </article>
+  </main>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const themeButton = document.getElementById('theme-toggle');
+      const themeLabel = document.getElementById('theme-label');
+      const themeIcon = document.getElementById('theme-icon');
+      const copyButton = document.getElementById('copy-button');
+      const copyLabel = document.getElementById('copy-label');
+      const copyStatus = document.getElementById('copy-status');
+      const profileUrl = 'https://github.com/Someshkori';
+
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem('somesh-profile-theme'); } catch (_) { /* Storage may be unavailable in private contexts. */ }
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+      function setTheme(theme) {
+        const isDark = theme === 'dark';
+        root.dataset.theme = isDark ? 'dark' : 'light';
+        themeButton.setAttribute('aria-pressed', String(isDark));
+        themeButton.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} mode`);
+        themeLabel.textContent = isDark ? 'Light mode' : 'Dark mode';
+        themeIcon.textContent = isDark ? '☀' : '☾';
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor) themeColor.content = isDark ? '#0b1220' : '#ffffff';
+        try { localStorage.setItem('somesh-profile-theme', isDark ? 'dark' : 'light'); } catch (_) { /* Theme still works for this page view. */ }
+      }
+
+      setTheme(savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : (prefersDark ? 'dark' : 'light'));
+      themeButton.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+      async function copyProfileUrl() {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(profileUrl);
+          } else {
+            const field = document.createElement('textarea');
+            field.value = profileUrl;
+            field.setAttribute('readonly', '');
+            field.style.position = 'fixed';
+            field.style.opacity = '0';
+            document.body.appendChild(field);
+            field.select();
+            const copied = document.execCommand('copy');
+            field.remove();
+            if (!copied) throw new Error('Clipboard copy was rejected');
+          }
+          copyStatus.textContent = 'GitHub URL copied to clipboard.';
+          copyLabel.textContent = 'Copied!';
+        } catch (_) {
+          copyStatus.textContent = 'Could not copy automatically. GitHub: ' + profileUrl;
+          copyLabel.textContent = 'Copy unavailable';
+        }
+        window.setTimeout(() => { copyLabel.textContent = 'Copy GitHub profile'; }, 2200);
+      }
+      copyButton.addEventListener('click', copyProfileUrl);
+    })();
+  </script>
+</body>
+</html>
